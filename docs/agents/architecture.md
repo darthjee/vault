@@ -151,7 +151,7 @@ nothing when docker fails).
 - **Versioning:** `cli/bin/vault` and `install.sh` each hold one `VAULT_VERSION="X.Y.Z"` line,
   updated by `scripts/bump_version.sh` and checked against the tag by
   `scripts/check_tag_version.sh`. The CLI's default image is `darthjee/vault:<VAULT_VERSION>`.
-  `docs/guides/vault.md` holds one `**Vault version:** X.Y.Z` line, bumped and checked by the
+  `docs/guides/vault/README.md` holds one `**Vault version:** X.Y.Z` line, bumped and checked by the
   same scripts.
 
 ## Configuration

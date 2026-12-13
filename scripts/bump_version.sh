@@ -4,7 +4,7 @@
 # an explicit X.Y.Z, then updates the VERSION file, the README
 # "**Current Version:** [X.Y.Z](release link)" and
 # "**Next Release:** [X.Y.Z+1](compare link)" lines, the
-# "**Vault version:** X.Y.Z" line of docs/guides/vault.md and the
+# "**Vault version:** X.Y.Z" line of docs/guides/vault/README.md and the
 # VAULT_VERSION="X.Y.Z" line of cli/bin/vault and install.sh.
 # Fails before writing anything if a target file is missing, lacks its version
 # line or has more than one.
@@ -15,7 +15,7 @@ VERSION_FILE="$ROOT/VERSION"
 README_FILE="$ROOT/README.md"
 CLI_FILE="$ROOT/cli/bin/vault"
 INSTALL_FILE="$ROOT/install.sh"
-GUIDES_FILE="$ROOT/docs/guides/vault.md"
+GUIDES_FILE="$ROOT/docs/guides/vault/README.md"
 REPO_URL="https://github.com/darthjee/vault"
 SEMVER_REGEX='^[0-9]+\.[0-9]+\.[0-9]+$'
 VAULT_VERSION_REGEX='^VAULT_VERSION="[0-9]+\.[0-9]+\.[0-9]+"$'

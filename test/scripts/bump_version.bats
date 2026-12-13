@@ -1,7 +1,7 @@
 #!/usr/bin/env bats
 # Tests for scripts/bump_version.sh. The script runs on a temp work tree
 # (scripts/test.sh mounts the repo read-only) holding the files it rewrites;
-# docs/guides/vault.md is a minimal fixture.
+# docs/guides/vault/README.md is a minimal fixture.
 # shellcheck disable=SC2154 # output/stderr/status are set by bats' run
 
 bats_require_minimum_version 1.5.0
@@ -13,7 +13,7 @@ setup() {
   REPO_ROOT="$BATS_TEST_DIRNAME/../.."
   REPO_URL="https://github.com/darthjee/vault"
   WORK="$BATS_TEST_TMPDIR/repo"
-  mkdir -p "$WORK/cli/bin" "$WORK/docs/guides"
+  mkdir -p "$WORK/cli/bin" "$WORK/docs/guides/vault"
   cp -R "$REPO_ROOT/scripts" "$WORK/"
 
   printf '0.0.1\n' > "$WORK/VERSION"
@@ -21,7 +21,7 @@ setup() {
     "$REPO_URL" "$REPO_URL" > "$WORK/README.md"
   printf '#!/usr/bin/env bash\nVAULT_VERSION="0.0.1"\n' > "$WORK/cli/bin/vault"
   printf '#!/bin/sh\nVAULT_VERSION="0.0.1"\n' > "$WORK/install.sh"
-  GUIDES="$WORK/docs/guides/vault.md"
+  GUIDES="$WORK/docs/guides/vault/README.md"
   printf '# Vault guides\n\n**Vault version:** 0.0.1\n\nText.\n' > "$GUIDES"
 
   SCRIPT="$WORK/scripts/bump_version.sh"
@@ -33,7 +33,7 @@ run_bump() {
 
 # Prints a checksum of every file the script may write.
 snapshot() {
-  (cd "$WORK" && cat VERSION README.md cli/bin/vault install.sh docs/guides/vault.md 2>/dev/null | cksum)
+  (cd "$WORK" && cat VERSION README.md cli/bin/vault install.sh docs/guides/vault/README.md 2>/dev/null | cksum)
 }
 
 # Asserts every file carries VERSION and the README points NEXT as next release.
@@ -129,7 +129,7 @@ assert_bumped() {
   before="$(snapshot)"
   run_bump 1.2.3
   assert_failure 1
-  assert_equal "$stderr" "error: docs/guides/vault.md not found"
+  assert_equal "$stderr" "error: docs/guides/vault/README.md not found"
   assert_equal "$(snapshot)" "$before"
 }
 
@@ -138,7 +138,7 @@ assert_bumped() {
   before="$(snapshot)"
   run_bump 1.2.3
   assert_failure 1
-  assert_equal "$stderr" "error: no '**Vault version:**' line found in docs/guides/vault.md"
+  assert_equal "$stderr" "error: no '**Vault version:**' line found in docs/guides/vault/README.md"
   assert_equal "$(snapshot)" "$before"
 }
 
@@ -147,7 +147,7 @@ assert_bumped() {
   before="$(snapshot)"
   run_bump 1.2.3
   assert_failure 1
-  assert_equal "$stderr" "error: 2 '**Vault version:**' lines found in docs/guides/vault.md (expected 1)"
+  assert_equal "$stderr" "error: 2 '**Vault version:**' lines found in docs/guides/vault/README.md (expected 1)"
   assert_equal "$(snapshot)" "$before"
 }
 

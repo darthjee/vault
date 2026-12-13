@@ -1,7 +1,7 @@
 # Using the vault CLI
 
 How to install and use the `vault` client, which runs a Vault image on your host for you.
-Back to the [Vault guides index](../vault.md).
+Back to the [Vault guides index](README.md).
 
 The `vault` CLI builds the `docker run` command (runtime, mounts, data volume, ports, env) from
 a project directory and manages the resulting container:

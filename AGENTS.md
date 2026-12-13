@@ -109,7 +109,7 @@ user docs: [docs/guides/vault/cli.md](docs/guides/vault/cli.md).
   `vault`, `install.sh`, `vault.bash`, `_vault` and `SHA256SUMS`.
 - **Versioning:** `cli/bin/vault` and `install.sh` each hold one `VAULT_VERSION="X.Y.Z"`
   line, stamped by `scripts/bump_version.sh` and checked by `scripts/check_tag_version.sh`.
-  `docs/guides/vault.md` likewise holds one `**Vault version:** X.Y.Z` line, stamped and
+  `docs/guides/vault/README.md` likewise holds one `**Vault version:** X.Y.Z` line, stamped and
   checked by the same scripts.
 
 ### Release (CircleCI)
@@ -121,7 +121,7 @@ Modelled after the `navi` project:
   and `github-release` (in parallel).
 - `check-version-tag`: tag must match the `VERSION` file, the README `**Current Version:**`
   line, the `VAULT_VERSION="X.Y.Z"` lines of `cli/bin/vault` and `install.sh` and the
-  `**Vault version:**` line of `docs/guides/vault.md`;
+  `**Vault version:**` line of `docs/guides/vault/README.md`;
   `scripts/bump_version.sh [patch|minor|major|X.Y.Z]` (default `patch`, computed from
   `VERSION`) updates all of them, plus the README `**Next Release:**` compare link.
 - `build-and-release`: `make ci-release-setup` (buildx/QEMU setup + `docker login`), then
@@ -194,18 +194,19 @@ All project documentation lives under [`docs/agents/`](docs/agents/):
 
 ### User guides (`docs/guides/`)
 
-Portable user documentation (`vault.md` plus `vault/*.md`), owned by `product-owner`. The
+Portable user documentation (`docs/guides/vault/`), owned by `product-owner`. The
 README only keeps an overview, a quick start and a short Security summary, and links to
-[docs/guides/vault.md](docs/guides/vault.md) for the details.
+[docs/guides/vault/README.md](docs/guides/vault/README.md) for the details.
 
-- **Portable:** consumer repositories copy the whole tree. Relative links stay inside
-  `docs/guides/`; everything else uses absolute `https://github.com/darthjee/vault/...` URLs.
+- **Portable:** consumer repositories can copy `docs/guides/vault/` as a whole. Relative
+  links stay inside that directory; everything else uses absolute
+  `https://github.com/darthjee/vault/...` URLs.
   Inline links only, and no assets (images, includes) that would have to be copied separately.
 - **Audience:** developers of a consumer project **and** the AI agents working in that repo.
 - **Style:** plain, task-oriented Markdown: short sections, tables for mappings, copy-paste
-  ready commands. Every `vault/*.md` page starts with a one-line purpose and a link back to
-  `../vault.md`.
-- **Versioned:** `docs/guides/vault.md` holds one `**Vault version:** X.Y.Z` line, kept in
+  ready commands. Every guide page except `README.md` starts with a one-line purpose and a
+  link back to `README.md`.
+- **Versioned:** `docs/guides/vault/README.md` holds one `**Vault version:** X.Y.Z` line, kept in
   sync by `make bump-version` and checked by `make check-version-tag`.
 - **Checked:** `make test-docs` checks the links.
 - **Kept current:** a user-visible behaviour change updates the matching guide page in the

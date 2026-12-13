@@ -12,7 +12,7 @@ host --(-p 8080:80)--> Vault container (dockerd + compose)
 
 Source and documentation: https://github.com/darthjee/vault
 
-Full user guides: https://github.com/darthjee/vault/blob/main/docs/guides/vault.md
+Full user guides: https://github.com/darthjee/vault/blob/main/docs/guides/vault/README.md
 
 ## How to run
 
