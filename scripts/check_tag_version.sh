@@ -2,7 +2,7 @@
 # Usage: scripts/check_tag_version.sh X.Y.Z
 # Fails when the tag does not match the VERSION file, the README
 # "**Current Version:**" line, the "**Vault version:** X.Y.Z" line of
-# docs/guides/vault.md, or the VAULT_VERSION="X.Y.Z" line of cli/bin/vault and
+# docs/guides/vault/README.md, or the VAULT_VERSION="X.Y.Z" line of cli/bin/vault and
 # install.sh. A missing file or a missing or duplicated guides or
 # VAULT_VERSION line fails.
 set -euo pipefail
@@ -12,7 +12,7 @@ VERSION_FILE="$ROOT/VERSION"
 README_FILE="$ROOT/README.md"
 CLI_FILE="$ROOT/cli/bin/vault"
 INSTALL_FILE="$ROOT/install.sh"
-GUIDES_FILE="$ROOT/docs/guides/vault.md"
+GUIDES_FILE="$ROOT/docs/guides/vault/README.md"
 VAULT_VERSION_REGEX='^VAULT_VERSION="[0-9]+\.[0-9]+\.[0-9]+"$'
 GUIDES_VERSION_REGEX='^\*\*Vault version:\*\* [0-9]+\.[0-9]+\.[0-9]+$'
 
@@ -118,7 +118,7 @@ check_vault_version "$CLI_FILE"
 check_vault_version "$INSTALL_FILE"
 
 if [ "$status" -eq 0 ]; then
-  echo "Tag $tag matches VERSION, README.md, docs/guides/vault.md, cli/bin/vault and install.sh"
+  echo "Tag $tag matches VERSION, README.md, docs/guides/vault/README.md, cli/bin/vault and install.sh"
 fi
 
 exit "$status"

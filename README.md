@@ -50,7 +50,7 @@ vault up
 
 ## Documentation
 
-Detailed usage lives in the [Vault guides](docs/guides/vault.md): running the image
+Detailed usage lives in the [Vault guides](docs/guides/vault/README.md): running the image
 directly or as a base image, the `vault` CLI, configuration, operations,
 troubleshooting and examples. The guides are self-contained, so they can be copied
 into other repositories.
